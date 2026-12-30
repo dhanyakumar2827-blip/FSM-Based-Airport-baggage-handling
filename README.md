@@ -125,7 +125,7 @@ The airport baggage handling controller consists of eight states.
 
 
 ## 9. FSM State Diagram
-The following diagram represents the state transitions of the Smart Library FSM.
+The following diagram represents the state transitions of the Airport Baggage Handling FSM
 
 <img width="1213" height="1600" alt="WhatsApp Image 2026-12-30 at 11 25 37 PM" src="https://github.com/user-attachments/assets/6e1fa422-5673-47ff-b62c-2265ef04f5e5" />
 
