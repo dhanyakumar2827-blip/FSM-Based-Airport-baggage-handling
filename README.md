@@ -644,6 +644,14 @@ The design is implemented on the RealDigital Boolean FPGA Development Board usin
 6. Bitstream generation.
 7. FPGA programming and hardware verification.
 
+## 21. FPGA Hardware Demonstration
+
+The completed FSM-Based Airport Baggage Handling and Sorting Controller is demonstrated on the FPGA board using physical switches, a push button and LEDs.
+
+The demonstration covers baggage detection, conveyor operation, scanning, sorting to Belt A or Belt B, process completion and system reset.
+
+**FPGA Implementation Video:** https://drive.google.com/file/d/1wPh_IupW1hmGRXhG1W5I8tdkTKhXaMLG/view?usp=drive_link
+
 
 
 
