@@ -122,7 +122,427 @@ The airport baggage handling controller consists of eight states.
 - **SORT_B:** Activates Belt B and moves to COMPLETE.
 - **COMPLETE:** Indicates successful sorting and returns to IDLE.
 
+
+
 ## 9. FSM State Diagram
 The following diagram represents the state transitions of the Smart Library FSM.
 
 <img width="1213" height="1600" alt="WhatsApp Image 2026-12-30 at 11 25 37 PM" src="https://github.com/user-attachments/assets/6e1fa422-5673-47ff-b62c-2265ef04f5e5" />
+
+## 10. RTL Design Code
+
+The design is implemented using Verilog HDL with separate sequential and combinational logic blocks.
+
+The RTL implementation includes:
+
+- State register and next-state logic.
+
+- Asynchronous reset.
+
+- Baggage detection and conveyor control.
+
+- Scan completion verification.
+
+- Destination-based sorting to Belt A or Belt B.
+
+- Independent LED timers.
+
+- Status output generation.
+
+## 10. RTL Design Code
+
+The design is implemented using Verilog HDL with separate sequential and combinational logic blocks.
+
+The RTL implementation includes:
+
+- State register and next-state logic.
+
+- Asynchronous reset.
+
+- Baggage detection and conveyor control.
+
+- Scan completion verification.
+
+- Destination-based sorting to Belt A or Belt B.
+ 
+- Independent LED timers.
+
+- Status output generation.
+
+ Complete RTL Source Code:
+
+```verilog
+module baggage_controller(
+    input clk,
+    input rst,
+    input baggage_detect,
+    input conveyor_done,
+    input scan_done,
+    input destination,
+
+    output reg conveyor_run,
+    output reg scanner_enable,
+    output reg belt_a,
+    output reg belt_b,
+    output reg complete
+);
+
+parameter IDLE     = 3'b000;
+parameter DETECT   = 3'b001;
+parameter CONVEY   = 3'b010;
+parameter SCAN     = 3'b011;
+parameter CLASSIFY = 3'b100;
+parameter SORT_A   = 3'b101;
+parameter SORT_B   = 3'b110;
+parameter COMPLETE = 3'b111;
+
+parameter LED_TIME = 100000000;
+
+reg [2:0] state, next_state;
+
+reg [26:0] timer_conveyor;
+reg [26:0] timer_scanner;
+reg [26:0] timer_a;
+reg [26:0] timer_b;
+reg [26:0] timer_complete;
+
+reg conveyor_active;
+reg scanner_active;
+reg belt_a_active;
+reg belt_b_active;
+reg complete_active;
+
+// State register
+always @(posedge clk or posedge rst)
+begin
+    if (rst)
+        state <= IDLE;
+    else
+        state <= next_state;
+end
+
+// Next state logic
+always @(*)
+begin
+    next_state = state;
+
+    case(state)
+
+        IDLE:
+            if (baggage_detect)
+                next_state = DETECT;
+
+        DETECT:
+            next_state = CONVEY;
+
+        CONVEY:
+            if (conveyor_done)
+                next_state = SCAN;
+
+        SCAN:
+            if (scan_done)
+                next_state = CLASSIFY;
+
+        CLASSIFY:
+            if (destination == 0)
+                next_state = SORT_A;
+            else
+                next_state = SORT_B;
+
+        SORT_A:
+            next_state = COMPLETE;
+
+        SORT_B:
+            next_state = COMPLETE;
+
+        COMPLETE:
+            next_state = IDLE;
+
+        default:
+            next_state = IDLE;
+
+    endcase
+end
+
+// Independent LED timers and output logic
+always @(posedge clk or posedge rst)
+begin
+    if (rst)
+    begin
+        conveyor_run <= 0;
+        scanner_enable <= 0;
+        belt_a <= 0;
+        belt_b <= 0;
+        complete <= 0;
+
+        conveyor_active <= 0;
+        scanner_active <= 0;
+        belt_a_active <= 0;
+        belt_b_active <= 0;
+        complete_active <= 0;
+
+        timer_conveyor <= 0;
+        timer_scanner <= 0;
+        timer_a <= 0;
+        timer_b <= 0;
+        timer_complete <= 0;
+    end
+    else
+    begin
+
+        // Conveyor LED
+        if (next_state == CONVEY && state != CONVEY)
+        begin
+            conveyor_active <= 1;
+            timer_conveyor <= 0;
+        end
+        else if (conveyor_active)
+        begin
+            if (timer_conveyor < LED_TIME - 1)
+                timer_conveyor <= timer_conveyor + 1;
+            else
+            begin
+                conveyor_active <= 0;
+                conveyor_run <= 0;
+            end
+        end
+
+        // Scanner LED
+        if (next_state == SCAN && state != SCAN)
+        begin
+            scanner_active <= 1;
+            timer_scanner <= 0;
+        end
+        else if (scanner_active)
+        begin
+            if (timer_scanner < LED_TIME - 1)
+                timer_scanner <= timer_scanner + 1;
+            else
+            begin
+                scanner_active <= 0;
+                scanner_enable <= 0;
+            end
+        end
+
+        // Belt A LED
+        if (next_state == SORT_A && state != SORT_A)
+        begin
+            belt_a_active <= 1;
+            timer_a <= 0;
+        end
+        else if (belt_a_active)
+        begin
+            if (timer_a < LED_TIME - 1)
+                timer_a <= timer_a + 1;
+            else
+            begin
+                belt_a_active <= 0;
+                belt_a <= 0;
+            end
+        end
+
+        // Belt B LED
+        if (next_state == SORT_B && state != SORT_B)
+        begin
+            belt_b_active <= 1;
+            timer_b <= 0;
+        end
+        else if (belt_b_active)
+        begin
+            if (timer_b < LED_TIME - 1)
+                timer_b <= timer_b + 1;
+            else
+            begin
+                belt_b_active <= 0;
+                belt_b <= 0;
+            end
+        end
+
+        // Completion LED
+        if (next_state == COMPLETE && state != COMPLETE)
+        begin
+            complete_active <= 1;
+            timer_complete <= 0;
+        end
+        else if (complete_active)
+        begin
+            if (timer_complete < LED_TIME - 1)
+                timer_complete <= timer_complete + 1;
+            else
+            begin
+                complete_active <= 0;
+                complete <= 0;
+            end
+        end
+
+        conveyor_run <= conveyor_active ||
+                        (next_state == CONVEY && state != CONVEY);
+
+        scanner_enable <= scanner_active ||
+                         (next_state == SCAN && state != SCAN);
+
+        belt_a <= belt_a_active ||
+                  (next_state == SORT_A && state != SORT_A);
+
+        belt_b <= belt_b_active ||
+                  (next_state == SORT_B && state != SORT_B);
+
+        complete <= complete_active ||
+                    (next_state == COMPLETE && state != COMPLETE);
+
+    end
+end
+
+endmodule
+```
+
+## 11. Testbench Code
+
+A Verilog testbench is developed to verify the functionality of the Airport Baggage Handling and Sorting FSM.
+
+The testbench generates the clock signal, applies reset and provides baggage detection, conveyor completion, scan completion and destination inputs for both sorting belts.
+
+Complete Testbench Source Code:
+
+```verilog
+`timescale 1ns/1ps
+
+module tb_baggage_controller;
+
+reg clk, rst;
+reg baggage_detect;
+reg conveyor_done;
+reg scan_done;
+reg destination;
+
+wire conveyor_run;
+wire scanner_enable;
+wire belt_a;
+wire belt_b;
+wire complete;
+
+baggage_controller #(
+    .LED_TIME(10)
+) uut (
+    .clk(clk),
+    .rst(rst),
+    .baggage_detect(baggage_detect),
+    .conveyor_done(conveyor_done),
+    .scan_done(scan_done),
+    .destination(destination),
+    .conveyor_run(conveyor_run),
+    .scanner_enable(scanner_enable),
+    .belt_a(belt_a),
+    .belt_b(belt_b),
+    .complete(complete)
+);
+
+// Clock generation
+always #5 clk = ~clk;
+
+// Test stimulus
+initial
+begin
+    clk = 0;
+    rst = 1;
+
+    baggage_detect = 0;
+    conveyor_done = 0;
+    scan_done = 0;
+    destination = 0;
+
+    #12;
+    rst = 0;
+
+    // Destination A
+    $display("---- DESTINATION A ----");
+
+    #10;
+    baggage_detect = 1;
+
+    #10;
+    baggage_detect = 0;
+
+    wait(conveyor_run == 1);
+    $display("Conveyor LED ON");
+
+    #20;
+    conveyor_done = 1;
+
+    #10;
+    conveyor_done = 0;
+
+    wait(scanner_enable == 1);
+    $display("Scanner LED ON");
+
+    #20;
+    scan_done = 1;
+
+    #10;
+    scan_done = 0;
+
+    wait(belt_a == 1);
+    $display("BELT A LED ON");
+
+    wait(complete == 1);
+    $display("COMPLETE LED ON");
+
+    #30;
+
+    // Reset for Destination B
+    rst = 1;
+    #10;
+    rst = 0;
+
+    // Destination B
+    $display("---- DESTINATION B ----");
+
+    destination = 1;
+
+    #10;
+    baggage_detect = 1;
+
+    #10;
+    baggage_detect = 0;
+
+    wait(conveyor_run == 1);
+    $display("Conveyor LED ON");
+
+    #20;
+    conveyor_done = 1;
+
+    #10;
+    conveyor_done = 0;
+
+    wait(scanner_enable == 1);
+    $display("Scanner LED ON");
+
+    #20;
+    scan_done = 1;
+
+    #10;
+    scan_done = 0;
+
+    wait(belt_b == 1);
+    $display("BELT B LED ON");
+
+    wait(complete == 1);
+    $display("COMPLETE LED ON");
+
+    #30;
+
+    $display("---- SIMULATION COMPLETED ----");
+
+    $finish;
+end
+
+// Monitor outputs and FSM state
+initial
+begin
+    $monitor("Time=%0t | State=%b | Conveyor=%b | Scanner=%b | BeltA=%b | BeltB=%b | Complete=%b",
+    $time, uut.state, conveyor_run, scanner_enable,
+    belt_a, belt_b, complete);
+end
+
+endmodule
+```
