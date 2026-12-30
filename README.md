@@ -652,6 +652,13 @@ The demonstration covers baggage detection, conveyor operation, scanning, sortin
 
 **FPGA Implementation Video:** https://drive.google.com/file/d/1wPh_IupW1hmGRXhG1W5I8tdkTKhXaMLG/view?usp=drive_link
 
+## 22. Final Output
+
+The FSM-Based Airport Baggage Handling and Sorting Controller demonstrates automatic baggage detection, conveyor control, scanning, destination-based sorting to Belt A or Belt B and process completion.
+
+The design was simulated using Xilinx Vivado and implemented on the RealDigital Boolean Spartan-7 FPGA board.
+
+
 
 
 
