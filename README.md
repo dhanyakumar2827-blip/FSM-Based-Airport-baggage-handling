@@ -75,3 +75,54 @@ Hardware:
 |---|:---:|
 | Destination A (Belt A) | `0` |
 | Destination B (Belt B) | `1` |
+
+## 6. Outputs
+
+| Output | Width | Description |
+|:---:|:---:|---|
+| `conveyor_run` | 1 bit | Indicates the conveyor is running |
+| `scanner_enable` | 1 bit | Enables the baggage scanner |
+| `belt_a` | 1 bit | Activates sorting Belt A |
+| `belt_b` | 1 bit | Activates sorting Belt B |
+| `complete` | 1 bit | Indicates completion of the sorting process |
+
+### LED Representation
+
+| LED | Output | Indication |
+|:---:|:---:|---|
+| LED 0 | `conveyor_run` | Conveyor running |
+| LED 1 | `scanner_enable` | Scanner active |
+| LED 2 | `belt_a` | Sorting to Belt A |
+| LED 3 | `belt_b` | Sorting to Belt B |
+| LED 4 | `complete` | Process completed |
+
+## 7. FSM States
+
+The airport baggage handling controller consists of eight states.
+
+| State | Binary Encoding | Description |
+|---|:---:|---|
+| IDLE | `000` | Waits for incoming baggage |
+| DETECT | `001` | Registers that baggage is detected |
+| CONVEY | `010` | Runs the conveyor until movement is completed |
+| SCAN | `011` | Scans the baggage and waits for completion |
+| CLASSIFY | `100` | Checks the baggage destination |
+| SORT_A | `101` | Sorts the baggage to Belt A |
+| SORT_B | `110` | Sorts the baggage to Belt B |
+| COMPLETE | `111` | Indicates completion of the sorting process |
+
+## 8. FSM Transition Logic
+
+- **IDLE:** Waits for `baggage_detect = 1`, then moves to DETECT.
+- **DETECT:** Registers the detected baggage and moves to CONVEY on the next clock.
+- **CONVEY:** Runs the conveyor and moves to SCAN when `conveyor_done = 1`.
+- **SCAN:** Enables the scanner and moves to CLASSIFY when `scan_done = 1`.
+- **CLASSIFY:** Checks `destination` and moves to SORT_A if it is 0, or SORT_B if it is 1.
+- **SORT_A:** Activates Belt A and moves to COMPLETE.
+- **SORT_B:** Activates Belt B and moves to COMPLETE.
+- **COMPLETE:** Indicates successful sorting and returns to IDLE.
+
+## 9. FSM State Diagram
+The following diagram represents the state transitions of the Smart Library FSM.
+
+<img width="1213" height="1600" alt="WhatsApp Image 2026-12-30 at 11 25 37 PM" src="https://github.com/user-attachments/assets/6e1fa422-5673-47ff-b62c-2265ef04f5e5" />
