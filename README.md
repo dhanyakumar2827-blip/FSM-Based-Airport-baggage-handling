@@ -559,6 +559,105 @@ The following image shows the input and output port declarations of the Airport 
 
 <img width="1600" height="733" alt="WhatsApp Image 2026-12-30 at 11 17 44 PM" src="https://github.com/user-attachments/assets/40374eba-d214-4bfa-a51c-dbb0a1deb8ee" />
 
+## 15. FPGA Pin Assignment
+
+The FPGA pin assignments are defined using the XDC constraints file.
+
+| Signal | FPGA Package Pin |
+|---|---|
+| `clk` | F14 |
+| `rst` | J2 |
+| `baggage_detect` | K1 |
+| `conveyor_done` | K2 |
+| `scan_done` | K3 |
+| `destination` | K4 |
+| `conveyor_run` | G1 |
+| `scanner_enable` | G2 |
+| `belt_a` | F1 |
+| `belt_b` | F2 |
+| `complete` | E1 |
+
+**I/O Standard:** LVCMOS33
+
+## 16. Design Timing Constraints
+
+The design is analysed using Vivado Static Timing Analysis with a 100 MHz clock constraint.
+
+The clock period is defined as 10 ns in the XDC file.
+
+```tcl
+create_clock -period 10.000 -name sys_clk [get_ports {clk}]
+```
+
+<img width="1226" height="282" alt="WhatsApp Image 2026-12-31 at 12 15 37 AM" src="https://github.com/user-attachments/assets/c1bde674-c753-4f5e-aec5-6ff3e6fdbfd4" />
+
+## Timing Summary
+
+| Parameter | Result |
+|:--|--:|
+| Worst Negative Slack (WNS) | +4.933 ns |
+| Total Negative Slack (TNS) | 0.000 ns |
+| Worst Hold Slack (WHS) | +0.171 ns |
+| Total Hold Slack (THS) | 0.000 ns |
+| Worst Pulse Width Slack (WPWS) | +4.500 ns |
+| Number of Failing Endpoints | 0 |
+
+**Timing Result:** All user-specified timing constraints are met. 
+
+## 17. Power Summary
+
+The Vivado Power Summary provides the estimated power analysis of the implemented FPGA design.
+
+<img width="1183" height="647" alt="WhatsApp Image 2026-12-31 at 12 17 46 AM" src="https://github.com/user-attachments/assets/4bcf4d95-0d98-4acd-97ba-4674ad442a89" />
+
+## 18. Resource Utilization
+
+The resource utilisation report shows the FPGA hardware resources consumed by the Airport Baggage Handling and Sorting Controller design.
+
+<img width="991" height="530" alt="WhatsApp Image 2026-12-31 at 12 19 23 AM" src="https://github.com/user-attachments/assets/3f1feec5-a8fb-44d0-a0bd-7ae475a2a45b" />
+
+## 19. Project File Structure
+
+The project is organised into separate folders for source code, simulation, constraints and implementation screenshots.
+
+<img width="640" height="698" alt="WhatsApp Image 2026-12-31 at 12 20 17 AM" src="https://github.com/user-attachments/assets/5617d153-6e36-47ed-854e-5ab2935bab0b" />
+
+### Repository Organisation
+
+- `Source/` – Verilog RTL design.
+- `Simulation/` – Testbench and waveform configuration.
+- `Constraints/` – FPGA pin assignments and clock constraints.
+- `Image/` – Project diagrams, simulation and implementation reports.
+- `README.md` – Project documentation.
+
+## 20. FPGA Implementation
+
+The design is implemented on the RealDigital Boolean FPGA Development Board using Xilinx Vivado.
+
+### Implementation Steps
+
+1. RTL design creation.
+2. Behavioural simulation.
+3. Synthesis.
+4. Pin assignment using the XDC constraints file.
+5. Design implementation.
+6. Bitstream generation.
+7. FPGA programming and hardware verification.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
