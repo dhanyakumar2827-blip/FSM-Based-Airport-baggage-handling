@@ -546,3 +546,39 @@ end
 
 endmodule
 ```
+
+## 12. Simulation Results
+
+Behavioural simulation is performed using Xilinx Vivado.
+
+<img width="1600" height="581" alt="WhatsApp Image 2026-12-30 at 11 18 16 PM" src="https://github.com/user-attachments/assets/2d3dbcf2-9218-47ec-a772-8878e93f74b3" />
+
+Simulation Results
+
+- The following operations are verified:
+
+- Destination B selection (destination = 1).
+
+- Activation of the conveyor (conveyor_run = 1).
+
+- Activation of the scanner (scanner_enable = 1).
+
+- Successful sorting to Belt B (belt_b = 1, belt_a = 0).
+
+- Process completion indication (complete = 1).
+
+## 13. RTL Schematic View
+
+The RTL schematic illustrates the hardware structure generated from the Verilog design and shows the internal logic connections.
+
+<img width="1600" height="612" alt="WhatsApp Image 2026-12-30 at 11 18 01 PM" src="https://github.com/user-attachments/assets/b8c41582-9891-4d62-bc24-03faa6458cfa" />
+
+## 14. I/O Ports Declaration
+
+The following image shows the input and output port declarations of the Airport Baggage Handling and Sorting Controller design in Vivado.
+
+<img width="1600" height="733" alt="WhatsApp Image 2026-12-30 at 11 17 44 PM" src="https://github.com/user-attachments/assets/40374eba-d214-4bfa-a51c-dbb0a1deb8ee" />
+
+
+
+
