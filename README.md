@@ -569,8 +569,8 @@ The FPGA pin assignments are defined using the XDC constraints file.
 | `rst` | J2 |
 | `baggage_detect` | K1 |
 | `conveyor_done` | K2 |
-| `scan_done` | K3 |
-| `destination` | K4 |
+| `scan_done` | L1 |
+| `destination` | M1 |
 | `conveyor_run` | G1 |
 | `scanner_enable` | G2 |
 | `belt_a` | F1 |
