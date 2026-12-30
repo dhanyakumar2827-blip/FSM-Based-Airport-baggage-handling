@@ -557,7 +557,8 @@ The RTL schematic illustrates the hardware structure generated from the Verilog 
 
 The following image shows the input and output port declarations of the Airport Baggage Handling and Sorting Controller design in Vivado.
 
-<img width="1600" height="733" alt="WhatsApp Image 2026-12-30 at 11 17 44 PM" src="https://github.com/user-attachments/assets/40374eba-d214-4bfa-a51c-dbb0a1deb8ee" />
+<img width="1600" height="670" alt="WhatsApp Image 2026-12-31 at 12 53 55 AM" src="https://github.com/user-attachments/assets/3c069f1c-6cfd-4852-a48f-09dda93c51de" />
+
 
 ## 15. FPGA Pin Assignment
 
