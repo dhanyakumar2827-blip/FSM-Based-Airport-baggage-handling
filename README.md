@@ -658,6 +658,14 @@ The FSM-Based Airport Baggage Handling and Sorting Controller demonstrates autom
 
 The design was simulated using Xilinx Vivado and implemented on the RealDigital Boolean Spartan-7 FPGA board.
 
+## 23. Author
+
+**Dhanya Kumar**  
+Electronics and Communication Engineering  
+Bannari Amman Institute of Technology
+
+**LinkedIn:** [Dhanya Kumar](https://www.linkedin.com/in/dhanya-kumar-0b5b34381)
+
 
 
 
