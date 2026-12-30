@@ -144,26 +144,6 @@ The RTL implementation includes:
 - Scan completion verification.
 
 - Destination-based sorting to Belt A or Belt B.
-
-- Independent LED timers.
-
-- Status output generation.
-
-## 10. RTL Design Code
-
-The design is implemented using Verilog HDL with separate sequential and combinational logic blocks.
-
-The RTL implementation includes:
-
-- State register and next-state logic.
-
-- Asynchronous reset.
-
-- Baggage detection and conveyor control.
-
-- Scan completion verification.
-
-- Destination-based sorting to Belt A or Belt B.
  
 - Independent LED timers.
 
