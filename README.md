@@ -40,3 +40,38 @@ Design an FSM-based airport baggage handling and sorting controller that:
 - Process completion indication.
 - Asynchronous reset functionality.
 - FPGA implementation and hardware demonstration.
+
+## 4. Tools and Hardware Used
+Software:
+
+- Verilog HDL
+
+- AMD/Xilinx Vivado Design Suite 2025.2
+
+Hardware:
+
+- RealDigital Boolean FPGA Development Board
+
+- AMD/Xilinx Spartan-7 FPGA (XC7S50)
+
+- On-board 100 MHz clock
+
+- Slide switches, push buttons and LEDs
+
+## 5. Inputs
+
+| Input | Width | Description |
+|:---:|:---:|---|
+| `clk` | 1 bit | Clock signal |
+| `rst` | 1 bit | Active-high reset signal |
+| `baggage_detect` | 1 bit | Indicates incoming baggage |
+| `conveyor_done` | 1 bit | Indicates completion of conveyor movement |
+| `scan_done` | 1 bit | Indicates completion of baggage scanning |
+| `destination` | 1 bit | Selects destination (0 = Belt A, 1 = Belt B) |
+
+### Destination Selection
+
+| Destination | Binary Input |
+|---|:---:|
+| Destination A (Belt A) | `0` |
+| Destination B (Belt B) | `1` |
